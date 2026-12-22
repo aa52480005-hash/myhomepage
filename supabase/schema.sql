@@ -483,3 +483,10 @@ DROP TRIGGER IF EXISTS on_auth_user_created_gdr ON auth.users;
 CREATE TRIGGER on_auth_user_created_gdr
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_gdr_user();
+
+-- 서비스 롤 및 인증 사용자 권한 보장 (최신 Supabase 기본 권한 제한 대응)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+GRANT SELECT, UPDATE ON public.profiles TO authenticated;
