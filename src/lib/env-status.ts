@@ -65,11 +65,27 @@ export function getEffectiveEnvKeys(): EnvKeysConfig {
   const fileVars = parseDotEnvFile();
   return {
     NEXT_PUBLIC_SUPABASE_URL:
-      fileVars.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+      fileVars.NEXT_PUBLIC_SUPABASE_URL ||
+      process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      fileVars.SUPABASE_URL ||
+      process.env.SUPABASE_URL ||
+      '',
     NEXT_PUBLIC_SUPABASE_ANON_KEY:
-      fileVars.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+      fileVars.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      fileVars.SUPABASE_ANON_KEY ||
+      process.env.SUPABASE_ANON_KEY ||
+      fileVars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      fileVars.SUPABASE_PUBLISHABLE_KEY ||
+      process.env.SUPABASE_PUBLISHABLE_KEY ||
+      '',
     SUPABASE_SERVICE_ROLE_KEY:
-      fileVars.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? '',
+      fileVars.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      fileVars.SUPABASE_SECRET_KEY ||
+      process.env.SUPABASE_SECRET_KEY ||
+      '',
     NEXT_PUBLIC_TOSS_CLIENT_KEY:
       fileVars.NEXT_PUBLIC_TOSS_CLIENT_KEY ?? process.env.NEXT_PUBLIC_TOSS_CLIENT_KEY ?? '',
     TOSS_SECRET_KEY: fileVars.TOSS_SECRET_KEY ?? process.env.TOSS_SECRET_KEY ?? '',
