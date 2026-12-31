@@ -189,6 +189,9 @@ export default function StorefrontStudio({
 
   // 장바구니 & 스포트라이트 하이라이트 상태
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [selectedOptions, setSelectedOptions] = useState<
+    Record<string, { groupId: string; choiceId: string }>
+  >({});
   const [isCartCheckout, setIsCartCheckout] = useState(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [cartToast, setCartToast] = useState<string | null>(null);
@@ -407,6 +410,58 @@ export default function StorefrontStudio({
       ),
     [cart]
   );
+
+  const getResolvedProductOption = (prod: ProductItem) => {
+    if (!prod.optionGroups || prod.optionGroups.length === 0) {
+      return { group: null, choice: null, unitPrice: prod.price };
+    }
+    const saved = selectedOptions[prod.id];
+    const group =
+      prod.optionGroups.find((g) => g.id === saved?.groupId) || prod.optionGroups[0];
+    const choice =
+      group.choices.find((c) => c.id === saved?.choiceId) || group.choices[0] || null;
+    return {
+      group,
+      choice,
+      unitPrice: choice ? choice.price : prod.price,
+    };
+  };
+
+  const handleSelectProductOption = (productId: string, groupId: string, choiceId: string) => {
+    setSelectedOptions((prev) => ({
+      ...prev,
+      [productId]: { groupId, choiceId },
+    }));
+  };
+
+  const buildCartProduct = (prod: ProductItem): ProductItem => {
+    const { group, choice } = getResolvedProductOption(prod);
+    if (!group || !choice) return prod;
+    const optionSuffix = prod.name.includes(group.label)
+      ? choice.label
+      : `${group.label} ${choice.label}`;
+    return {
+      ...prod,
+      id: `${prod.id}__${choice.id}`,
+      name: `${prod.name} · ${optionSuffix}`,
+      price: choice.price,
+      originalPrice: choice.price,
+      selectedGroupId: group.id,
+      selectedChoiceId: choice.id,
+    };
+  };
+
+  const buildCheckoutProduct = (prod: ProductItem): ProductItem => {
+    const { group, choice } = getResolvedProductOption(prod);
+    if (!group || !choice) return prod;
+    return {
+      ...prod,
+      price: choice.price,
+      originalPrice: choice.price,
+      selectedGroupId: group.id,
+      selectedChoiceId: choice.id,
+    };
+  };
 
   const handleAddToCart = (prod: ProductItem) => {
     if (prod.inStock === false) {
@@ -1676,39 +1731,51 @@ export default function StorefrontStudio({
                   'hover:text-stone-950'
                 )}
 
-                <div className="flex min-w-0 flex-col items-center text-center">
-                  <div className="flex flex-wrap items-center justify-center gap-1.5">
-                    <StudioIndexBadge
-                      show={showIndexBadge}
-                      code="1-1"
-                      label="브랜드 간판"
-                      sectionFilter="hero"
-                      editorAnchorId="editor-1-1"
-                    />
-                    <a
-                      href="#"
-                      id="field-brand-name"
-                      className="font-serif-kr truncate text-xl font-bold tracking-tight text-stone-900 sm:text-2xl"
-                    >
-                      {config.brand.name}
+                <div className="flex min-w-0 items-center justify-center gap-2.5 text-center">
+                  {config.brand.name === '낙원게장' && (
+                    <a href="#" className="shrink-0" aria-label="낙원게장 홈">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/images/nakwon/logo-nakwon-header.png"
+                        alt="낙원게장 캘리그라피 로고"
+                        className="h-11 w-auto object-contain mix-blend-multiply sm:h-12"
+                      />
                     </a>
-                    {config.brand.category && (
-                      <span
-                        id="field-brand-category"
-                        className="shrink-0 whitespace-nowrap rounded-full bg-stone-200 px-2 py-0.5 text-[10px] font-semibold text-stone-700"
+                  )}
+                  <div className="flex min-w-0 flex-col items-center text-center">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                      <StudioIndexBadge
+                        show={showIndexBadge}
+                        code="1-1"
+                        label="브랜드 간판"
+                        sectionFilter="hero"
+                        editorAnchorId="editor-1-1"
+                      />
+                      <a
+                        href="#"
+                        id="field-brand-name"
+                        className="font-serif-kr truncate text-xl font-bold tracking-tight text-stone-900 sm:text-2xl"
                       >
-                        {config.brand.category}
+                        {config.brand.name}
+                      </a>
+                      {config.brand.category && (
+                        <span
+                          id="field-brand-category"
+                          className="shrink-0 whitespace-nowrap rounded-full bg-stone-200 px-2 py-0.5 text-[10px] font-semibold text-stone-700"
+                        >
+                          {config.brand.category}
+                        </span>
+                      )}
+                    </div>
+                    {config.brand.slogan && (
+                      <span
+                        id="field-brand-slogan"
+                        className="mt-0.5 max-w-[260px] truncate text-[11px] text-stone-500 lg:max-w-sm xl:max-w-md"
+                      >
+                        {config.brand.slogan}
                       </span>
                     )}
                   </div>
-                  {config.brand.slogan && (
-                    <span
-                      id="field-brand-slogan"
-                      className="mt-0.5 max-w-[220px] truncate text-[11px] text-stone-500 xl:max-w-xs"
-                    >
-                      {config.brand.slogan}
-                    </span>
-                  )}
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
@@ -1796,13 +1863,13 @@ export default function StorefrontStudio({
 
               <div
                 id="field-hero-image"
-                className="mt-10 overflow-hidden rounded-2xl border border-stone-300 bg-stone-200 shadow-sm"
+                className="mx-auto mt-10 max-w-xl overflow-hidden rounded-2xl border border-stone-300 bg-stone-200 shadow-sm"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={config.brand.heroImage}
                   alt={config.brand.name}
-                  className="aspect-[16/8] w-full object-cover"
+                  className="aspect-[6/7] w-full object-cover object-[50%_85%]"
                 />
               </div>
             </section>
@@ -1846,11 +1913,102 @@ export default function StorefrontStudio({
                 )}
               </div>
 
-              {renderProductFilterBar()}
+              {Array.isArray(config.dineInMenus) && config.dineInMenus.length > 0 && (
+                <>
+                  <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                    {config.dineInMenus.map((menu, idx) => (
+                      <div
+                        key={menu.id}
+                        className="group flex flex-col border-t border-stone-300 pt-4"
+                      >
+                        <div className="mb-2 flex items-center justify-between gap-2 text-xs text-stone-500">
+                          <div className="flex items-center gap-2">
+                            <span className="font-serif-kr italic">No. 0{idx + 1}</span>
+                            <span className="rounded-full bg-stone-200/80 px-2 py-0.5 text-[10px] font-semibold text-stone-700">
+                              {menu.servingNote}
+                            </span>
+                          </div>
+                          {menu.badge && (
+                            <span className="font-semibold" style={{ color: primary }}>
+                              {menu.badge}
+                            </span>
+                          )}
+                        </div>
 
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="aspect-[10/11] overflow-hidden rounded-xl bg-stone-200">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={menu.imageUrl}
+                            alt={menu.name}
+                            style={menu.imagePosition ? { objectPosition: menu.imagePosition } : undefined}
+                            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                          />
+                        </div>
+
+                        <h3 className="font-serif-kr mt-3.5 text-lg font-bold text-stone-900">
+                          {menu.name}
+                        </h3>
+                        <p className="mt-1 flex-1 text-xs leading-relaxed text-stone-600">
+                          {menu.description}
+                        </p>
+
+                        <div className="mt-3.5 border-t border-stone-300/70 pt-3">
+                          {menu.priceTiers.length === 1 ? (
+                            <div className="flex items-baseline justify-between">
+                              <span className="text-xs font-medium text-stone-500">
+                                {menu.priceTiers[0].label}
+                              </span>
+                              <span className="text-base font-bold text-stone-900">
+                                {menu.priceTiers[0].price}
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="space-y-1.5">
+                              {menu.priceTiers.map((tier) => (
+                                <div
+                                  key={tier.label}
+                                  className="flex items-baseline justify-between text-xs"
+                                >
+                                  <span className="font-medium text-stone-600">{tier.label}</span>
+                                  <span className="text-sm font-bold text-stone-900">
+                                    {tier.price}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div id="delivery-menu" className="mt-16 border-t border-stone-300/80 pt-14 text-center">
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.25em] text-stone-500">
+                      NATIONWIDE DELIVERY
+                    </span>
+                    <h2 className="font-serif-kr mt-2 text-2xl font-bold text-stone-900 sm:text-3xl">
+                      전국 택배 메뉴
+                    </h2>
+                    <p className="mt-1.5 text-xs text-stone-500">
+                      안성 낙원게장의 대표 게장을 신선 포장으로 집까지 보내드립니다. 장바구니에 담거나 바로 구매하실 수 있습니다.
+                    </p>
+                  </div>
+                </>
+              )}
+
+              {!(Array.isArray(config.dineInMenus) && config.dineInMenus.length > 0 && config.products.length <= 4) &&
+                renderProductFilterBar()}
+
+              <div
+                className={`mt-8 grid gap-8 sm:grid-cols-2 ${
+                  Array.isArray(config.dineInMenus) && config.dineInMenus.length > 0 && filteredProducts.length <= 3
+                    ? 'lg:grid-cols-3'
+                    : 'lg:grid-cols-4'
+                }`}
+              >
                 {filteredProducts.map((prod, idx) => {
                   const prodNo = getProductNumber(prod.id, idx);
+                  const resolvedOpt = getResolvedProductOption(prod);
                   return (
                     <div
                       key={prod.id}
@@ -1879,7 +2037,13 @@ export default function StorefrontStudio({
                         )}
                       </div>
 
-                      <div className="aspect-[4/5] overflow-hidden rounded-xl bg-stone-200">
+                      <div
+                        className={`${
+                          Array.isArray(config.dineInMenus) && config.dineInMenus.length > 0
+                            ? 'aspect-square'
+                            : 'aspect-[4/5]'
+                        } overflow-hidden rounded-xl bg-stone-200`}
+                      >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={prod.imageUrl}
@@ -1902,43 +2066,113 @@ export default function StorefrontStudio({
                       </h3>
                       <p
                         id={`product-summary-${prod.id}`}
-                        className="mt-1 text-xs font-medium leading-relaxed text-stone-700 line-clamp-1"
+                        className="mt-1 text-xs font-medium leading-relaxed text-stone-700 line-clamp-2"
                       >
                         {prod.summary}
                       </p>
                       {prod.description && (
                         <p
                           id={`product-desc-${prod.id}`}
-                          className="mt-0.5 flex-1 text-[11px] leading-relaxed text-stone-500 line-clamp-1"
+                          className="mt-0.5 flex-1 text-[11px] leading-relaxed text-stone-500 line-clamp-2"
                         >
                           {prod.description}
                         </p>
                       )}
 
+                      {prod.optionGroups && prod.optionGroups.length > 0 && resolvedOpt.group && (
+                        <div className="mt-3 rounded-xl border border-stone-300/80 bg-white/75 p-2.5">
+                          {prod.optionGroups.length > 1 && (
+                            <div className="mb-1.5 grid grid-cols-2 gap-1.5">
+                              {prod.optionGroups.map((group) => {
+                                const isSelected = group.id === resolvedOpt.group?.id;
+                                return (
+                                  <button
+                                    key={group.id}
+                                    type="button"
+                                    onClick={() =>
+                                      handleSelectProductOption(
+                                        prod.id,
+                                        group.id,
+                                        group.choices[0]?.id || ''
+                                      )
+                                    }
+                                    className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
+                                      isSelected
+                                        ? 'text-white shadow-xs'
+                                        : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                                    }`}
+                                    style={isSelected ? { backgroundColor: primary } : undefined}
+                                  >
+                                    {group.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                          {resolvedOpt.group.minOrderNote && (
+                            <p className="text-[10px] font-semibold text-stone-500">
+                              ※ {resolvedOpt.group.minOrderNote}
+                            </p>
+                          )}
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {resolvedOpt.group.choices.map((choice) => {
+                              const isChosen = resolvedOpt.choice?.id === choice.id;
+                              return (
+                                <button
+                                  key={choice.id}
+                                  type="button"
+                                  onClick={() =>
+                                    handleSelectProductOption(
+                                      prod.id,
+                                      resolvedOpt.group!.id,
+                                      choice.id
+                                    )
+                                  }
+                                  className={`rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                                    isChosen
+                                      ? 'border-stone-900 bg-stone-900 text-[#F6F3EC]'
+                                      : 'border-stone-300 bg-white text-stone-700 hover:border-stone-500'
+                                  }`}
+                                >
+                                  {choice.label} · {choice.price.toLocaleString()}원
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
                       <div className="mt-4 border-t border-stone-300/70 pt-3">
                         <div id={`product-price-${prod.id}`} className="mb-2.5 flex items-baseline gap-2">
-                          {prod.originalPrice > prod.price && (
+                          {!resolvedOpt.choice && prod.originalPrice > prod.price && (
                             <span className="text-xs text-stone-400 line-through">
                               ₩{prod.originalPrice.toLocaleString()}
                             </span>
                           )}
                           <span className="text-base font-semibold text-stone-900">
-                            ₩{prod.price.toLocaleString()}
+                            ₩{resolvedOpt.unitPrice.toLocaleString()}
                           </span>
+                          {resolvedOpt.group && resolvedOpt.choice && (
+                            <span className="text-[11px] font-medium text-stone-500">
+                              ({prod.name.includes(resolvedOpt.group.label)
+                                ? resolvedOpt.choice.label
+                                : `${resolvedOpt.group.label} ${resolvedOpt.choice.label}`})
+                            </span>
+                          )}
                         </div>
                         <div className="grid grid-cols-2 gap-1.5">
                           <button
                             type="button"
                             disabled={prod.inStock === false}
-                            onClick={() => handleAddToCart(prod)}
+                            onClick={() => handleAddToCart(buildCartProduct(prod))}
                             className="rounded-full border border-stone-400 py-2 text-xs font-medium text-stone-800 transition hover:bg-stone-200/60 disabled:cursor-not-allowed disabled:opacity-45"
                           >
-                            {prod.inStock === false ? '일시품절' : '담기'}
+                            {prod.inStock === false ? '일시품절' : '장바구니 담기'}
                           </button>
                           <button
                             type="button"
                             disabled={prod.inStock === false}
-                            onClick={() => handleOpenProductCheckout(prod)}
+                            onClick={() => handleOpenProductCheckout(buildCheckoutProduct(prod))}
                             className="rounded-full border border-stone-900 bg-stone-900 py-2 text-xs font-medium text-[#F6F3EC] transition hover:bg-transparent hover:text-stone-900 disabled:cursor-not-allowed disabled:border-stone-300 disabled:bg-stone-300 disabled:text-stone-600"
                           >
                             {prod.inStock === false ? '품절' : '구매하기'}

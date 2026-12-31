@@ -384,7 +384,7 @@
       "badge": "전국 택배 · 주문 안내",
       "title": "낙원게장, 안성의 정직한 한상을 전국 택배로!",
       "content": "전화(010-4329-4800 / 031-676-8500) 또는 카카오톡 ID(nakwon4800)로도 편하게 주문·상담하실 수 있습니다.\n계좌: 기업은행 357-058134-01-037(장한미)",
-      "image_url": "/images/nakwon/store-exterior.jpg",
+      "image_url": "/videos/popup-four-windows.mp4",
       "button_text": "대표 게장·요리 보러가기",
       "link_url": "#products",
       "theme": "light",
@@ -610,10 +610,10 @@
     },
     {
       "date": "2026-12-22",
-      "visitors": 68,
-      "pageViews": 142,
+      "visitors": 69,
+      "pageViews": 143,
       "mobile": 44,
-      "desktop": 24
+      "desktop": 25
     }
   ],
   "productClicks": [
@@ -627,7 +627,7 @@
     },
     {
       "productId": "prod-nw3",
-      "clicks": 134
+      "clicks": 135
     },
     {
       "productId": "prod-nw8",
@@ -649,5 +649,6 @@
       "productId": "prod-nw7",
       "clicks": 41
     }
-  ]
+  ],
+  "customCoupons": []
 }

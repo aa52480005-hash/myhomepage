@@ -1,14 +1,14 @@
 {
   "brand": {
     "name": "낙원게장",
-    "slogan": "마음을. 지역을. 음식을. 닿다 — 2011년부터 이어온 안성 3대 손맛",
+    "slogan": "마음을. 지역을. 음식을. 닮다. 닿다. 담다. — 2011년부터 이어온 안성 3대 손맛",
     "category": "안성 게장 명가 · SINCE 2011",
     "layoutStyle": "editorial",
     "primaryColor": "#9a3412",
     "heroBadge": "전국 택배 가능 · 2011년 11월 안성에서 시작한 3대 손맛",
-    "heroTitle": "마음을. 지역을. 음식을. 닿다\n낙원의 여백을 닮은 정직한 게장 한상",
+    "heroTitle": "마음을. 지역을. 음식을.\n닮다. 닿다. 담다.",
     "heroSubtitle": "손맛 좋은 외할머니, 재료에 양보 없는 창업주 엄마, 그 고집을 닮은 딸이\n우리 땅의 재료와 갓 도정한 안성쌀, 하루 두 번 짓는 밑반찬으로 정성을 담습니다.",
-    "heroImage": "/images/nakwon/ganjang-ingredients.jpg",
+    "heroImage": "/images/nakwon/hero-spoon-roe.jpg",
     "ctaText": "대표 게장·요리 보기",
     "navLabels": {
       "products": "차림표",
@@ -17,106 +17,184 @@
       "photoReviews": "포토리뷰",
       "community": "커뮤널 테이블"
     },
-    "productSectionBadge": "NAKWON GEJANG SIGNATURE",
-    "productSectionTitle": "낙원게장 대표 차림 · 전국 택배",
-    "productSectionSubtitle": "긴 시간 연구한 우리 땅 재료의 배합으로 게 본연의 깊고 정직한 맛을 전합니다. (가격·용량은 관리자에서 조정 가능)"
+    "productSectionBadge": "NAKWON GEJANG MENU",
+    "productSectionTitle": "매장 차림표 · 6가지 대표 메뉴",
+    "productSectionSubtitle": "갓 도정한 안성쌀밥과 하루 두 번 짓는 계절 밑반찬이 함께 차려지는 안성 낙원게장 매장 메뉴입니다."
   },
+  "dineInMenus": [
+    {
+      "id": "dine-1",
+      "badge": "대표 시그니처",
+      "servingNote": "1인 기준",
+      "name": "꽃게 간장게장",
+      "description": "우리 땅 재료로 긴 시간 배합한 비법 간장에 알과 살이 꽉 찬 꽃게를 숙성한 낙원의 대표 메뉴",
+      "priceTiers": [
+        { "label": "대", "price": "52,000원" },
+        { "label": "중", "price": "47,000원" },
+        { "label": "소", "price": "27,000원" }
+      ],
+      "imageUrl": "/images/nakwon/menu-ganjang-gejang.jpg",
+      "imagePosition": "50% 65%"
+    },
+    {
+      "id": "dine-2",
+      "badge": "매장 인기",
+      "servingNote": "1인 기준",
+      "name": "양념게장",
+      "description": "요란하지 않고 깔끔한 수제 양념으로 꽃게 본연의 달큰한 살 맛을 살려낸 낙원 양념게장",
+      "priceTiers": [
+        { "label": "1인", "price": "32,000원" }
+      ],
+      "imageUrl": "/images/nakwon/menu-yangnyeom-gejang.jpg",
+      "imagePosition": "50% 65%"
+    },
+    {
+      "id": "dine-3",
+      "badge": "알찬 별미",
+      "servingNote": "1인 기준",
+      "name": "돌게장",
+      "description": "단단하고 쫄깃한 살과 깊은 감칠맛이 어우러져 밥 한 공기가 금세 비워지는 정갈한 돌게장",
+      "priceTiers": [
+        { "label": "1인", "price": "17,000원" }
+      ],
+      "imageUrl": "/images/nakwon/menu-dolgejang.jpg",
+      "imagePosition": "50% 56%"
+    },
+    {
+      "id": "dine-4",
+      "badge": "정갈한 한상",
+      "servingNote": "1인 기준",
+      "name": "보리굴비",
+      "description": "짭조름하고 담백하게 잘 말린 보리굴비를 정성껏 구워내 안성쌀밥과 깊은 조화를 이루는 별미",
+      "priceTiers": [
+        { "label": "1인", "price": "29,000원" }
+      ],
+      "imageUrl": "/images/nakwon/menu-borigulbi.jpg",
+      "imagePosition": "50% 65%"
+    },
+    {
+      "id": "dine-5",
+      "badge": "따뜻한 국물",
+      "servingNote": "2~4인 기준",
+      "name": "꽃게탕",
+      "description": "신선한 꽃게와 향긋한 미나리, 깊은 육수로 시원하고 칼칼하게 끓여내는 든든한 한 냄비",
+      "priceTiers": [
+        { "label": "2인 (소)", "price": "65,000원" },
+        { "label": "3인 (중)", "price": "80,000원" },
+        { "label": "4인 (대)", "price": "90,000원" }
+      ],
+      "imageUrl": "/images/nakwon/menu-crab-stew.jpg",
+      "imagePosition": "64% 55%"
+    },
+    {
+      "id": "dine-6",
+      "badge": "별미 요리",
+      "servingNote": "2~4인 기준",
+      "name": "꽃게범벅",
+      "description": "푸짐한 꽃게 살과 아삭한 채소에 낙원 특제 양념을 듬뿍 버무려 낸 감칠맛 가득한 별미 요리",
+      "priceTiers": [
+        { "label": "2인 (소)", "price": "65,000원" },
+        { "label": "3인 (중)", "price": "80,000원" },
+        { "label": "4인 (대)", "price": "90,000원" }
+      ],
+      "imageUrl": "/images/nakwon/menu-crab-beombeok.jpg",
+      "imagePosition": "60% 55%"
+    }
+  ],
   "products": [
     {
-      "id": "prod-nw1",
-      "badge": "시그니처",
-      "categoryTag": "간장게장",
-      "name": "낙원 암꽃게 간장게장",
-      "summary": "우리 땅 재료로 긴 시간 배합해 게 본연의 깊은 감칠맛을 살린 대표 간장게장",
-      "description": "짜지 않고 은은한 비법 간장에 알과 살이 꽉 찬 암꽃게를 정성껏 숙성해 갓 지은 안성쌀밥과 가장 잘 어우러집니다.",
-      "originalPrice": 58000,
-      "price": 52000,
-      "imageUrl": "/images/nakwon/ganjang-jar-top.jpg",
-      "inStock": true
+      "id": "prod-nw1-m",
+      "badge": "선물 · 접대 추천",
+      "categoryTag": "전국 택배",
+      "name": "꽃게장 (중자)",
+      "summary": "큼직한 중자 꽃게 · 2미 이상 주문 가능 · 비법 간장으로 정성껏 숙성한 대표 꽃게장",
+      "description": "선물용·손님 접대용으로 좋은 큼직한 사이즈입니다. 아이스팩 신선 포장으로 전국 배송됩니다.",
+      "originalPrice": 90000,
+      "price": 90000,
+      "imageUrl": "/images/nakwon/delivery-ganjang-gejang.jpg",
+      "inStock": true,
+      "optionGroups": [
+        {
+          "id": "medium",
+          "label": "중자",
+          "minOrderNote": "2미 이상 주문 가능",
+          "choices": [
+            { "id": "m-2", "label": "2미", "price": 90000 },
+            { "id": "m-3", "label": "3미", "price": 132000 },
+            { "id": "m-4", "label": "4미", "price": 170000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prod-nw1-s",
+      "badge": "가정 · 실속 추천",
+      "categoryTag": "전국 택배",
+      "name": "꽃게장 (소자)",
+      "summary": "알찬 소자 꽃게 · 4미 이상 주문 가능 · 온 가족이 넉넉히 즐기는 실속 꽃게장",
+      "description": "가정 식사용으로 푸짐하게 즐기기 좋은 알찬 사이즈입니다. 아이스팩 신선 포장으로 전국 배송됩니다.",
+      "originalPrice": 90000,
+      "price": 90000,
+      "imageUrl": "/images/nakwon/delivery-ganjang-gejang-small.jpg",
+      "inStock": true,
+      "optionGroups": [
+        {
+          "id": "small",
+          "label": "소자",
+          "minOrderNote": "4미 이상 주문 가능",
+          "choices": [
+            { "id": "s-4", "label": "4미", "price": 90000 },
+            { "id": "s-5", "label": "5미", "price": 98000 }
+          ]
+        }
+      ]
     },
     {
       "id": "prod-nw2",
-      "badge": "베스트",
-      "categoryTag": "양념게장",
-      "name": "낙원 수제 양념게장 한상 세트",
-      "summary": "매콤달콤한 수제 양념과 계절 밑반찬을 함께 즐기는 낙원 인기 한상 구성",
-      "description": "요란한 양념이 아닌 깔끔한 뒷맛으로 살코기의 단맛을 살려냈습니다. 집에서도 낙원 한상을 그대로 느껴보세요.",
-      "originalPrice": 52000,
-      "price": 46000,
-      "imageUrl": "/images/nakwon/yangnyeom-table-full.jpg",
-      "inStock": true
+      "badge": "택배 인기",
+      "categoryTag": "전국 택배",
+      "name": "양념게장",
+      "summary": "2미 이상 주문 가능 · 깔끔하고 깊은 수제 양념으로 게 본연의 단맛을 살려낸 낙원 양념게장",
+      "description": "집에서도 안성 낙원게장의 감칠맛을 그대로 느끼실 수 있도록 당일 정성껏 담아 보냅니다.",
+      "originalPrice": 62000,
+      "price": 62000,
+      "imageUrl": "/images/nakwon/delivery-yangnyeom-gejang.jpg",
+      "inStock": true,
+      "optionGroups": [
+        {
+          "id": "yangnyeom",
+          "label": "양념게장",
+          "minOrderNote": "2미 이상 주문 가능",
+          "choices": [
+            { "id": "y-2", "label": "2미", "price": 62000 },
+            { "id": "y-3", "label": "3미", "price": 90000 },
+            { "id": "y-4", "label": "4미", "price": 112000 },
+            { "id": "y-5", "label": "5미", "price": 145000 }
+          ]
+        }
+      ]
     },
     {
       "id": "prod-nw3",
-      "badge": "프리미엄",
-      "categoryTag": "간장게장",
-      "name": "황금알 특선 암꽃게 간장게장",
-      "summary": "주황빛 알이 빈틈없이 차오른 특선 암꽃게만을 엄선해 담은 귀한 선물",
-      "description": "첫 숟가락을 얹는 순간 입안 가득 퍼지는 고소한 알과 부드러운 게살을 그대로 느끼실 수 있습니다.",
-      "originalPrice": 79000,
-      "price": 72000,
-      "imageUrl": "/images/nakwon/ganjang-roe-closeup.jpg",
-      "inStock": true
-    },
-    {
-      "id": "prod-nw4",
-      "badge": "하루 2회 조리",
-      "categoryTag": "김치·반찬",
-      "name": "낙원 계절 포기 배추김치",
-      "summary": "이른 새벽과 늦은 오후, 계절이 준 선물을 고스란히 담아낸 절제의 맛",
-      "description": "좋은 김치가 그러하듯 절제 속에 진짜 맛이 숨어 있습니다. 게장 한상과 깔끔하게 어우러지는 낙원 김치입니다.",
-      "originalPrice": 28000,
-      "price": 24000,
-      "imageUrl": "/images/nakwon/seasonal-kimchi-baechu.jpg",
-      "inStock": true
-    },
-    {
-      "id": "prod-nw5",
-      "badge": "계절 별미",
-      "categoryTag": "탕·찜 요리",
-      "name": "시원 칼칼 꽃게탕 밀키트",
-      "summary": "신선한 꽃게와 향긋한 미나리, 깊은 육수로 끓여내는 든든한 꽃게탕",
-      "description": "집에서도 간편하게 냄비에 담아 끓이면 온 가족이 함께 나누는 따뜻하고 개운한 국물 요리가 완성됩니다.",
-      "originalPrice": 48000,
-      "price": 42000,
-      "imageUrl": "/images/nakwon/crab-stew.jpg",
-      "inStock": true
-    },
-    {
-      "id": "prod-nw6",
-      "badge": "매장 인기",
-      "categoryTag": "탕·찜 요리",
-      "name": "매콤 아삭 꽃게찜 밀키트",
-      "summary": "아삭한 콩나물과 향긋한 미나리에 특제 양념이 어우러진 낙원 꽃게찜",
-      "description": "푸짐한 꽃게 살과 아삭한 채소의 조화가 일품이며, 남은 양념에 갓 지은 안성쌀을 비벼 드시면 더욱 맛있습니다.",
-      "originalPrice": 52000,
-      "price": 46000,
-      "imageUrl": "/images/nakwon/crab-braised.jpg",
-      "inStock": true
-    },
-    {
-      "id": "prod-nw7",
-      "badge": "제철 한정",
-      "categoryTag": "김치·반찬",
-      "name": "아삭 오이·얼갈이 계절김치",
-      "summary": "입맛 돋우는 아삭한 식감과 시원한 국물이 일품인 제철 계절 김치",
-      "description": "매일 새벽과 오후 직접 담가 신선함을 지킨 계절 반찬으로, 게장의 풍미를 한층 산뜻하게 살려줍니다.",
-      "originalPrice": 22000,
-      "price": 18000,
-      "imageUrl": "/images/nakwon/seasonal-kimchi-oi.jpg",
-      "inStock": true
-    },
-    {
-      "id": "prod-nw8",
-      "badge": "선물 추천",
-      "categoryTag": "선물세트",
-      "name": "낙원 게장 답례·명절 선물세트",
-      "summary": "소중한 분께 정성과 품격을 전하는 간장게장·양념게장 정갈한 선물 구성",
-      "description": "전국 신선 택배로 안전하게 발송해 드리며, 단체·명절 선물 문의는 카카오톡(nakwon4800) 또는 전화로 편하게 상담해 드립니다.",
-      "originalPrice": 99000,
-      "price": 89000,
-      "imageUrl": "/images/nakwon/ganjang-spoon-roe.jpg",
-      "inStock": true
+      "badge": "실속 별미",
+      "categoryTag": "전국 택배",
+      "name": "돌게장",
+      "summary": "대자 2.2kg · 오독오독 탱글한 살과 깊고 진한 간장 풍미가 일품인 낙원 돌게장",
+      "description": "푸짐한 대자(2.2kg) 구성으로 온 가족이 부담 없이 즐기실 수 있도록 신선 배송해 드립니다.",
+      "originalPrice": 50000,
+      "price": 50000,
+      "imageUrl": "/images/nakwon/delivery-dolgejang.jpg",
+      "inStock": true,
+      "optionGroups": [
+        {
+          "id": "dolgejang",
+          "label": "돌게장",
+          "minOrderNote": "대자 2.2kg 단일 구성",
+          "choices": [
+            { "id": "d-22kg", "label": "대자 2.2kg", "price": 50000 }
+          ]
+        }
+      ]
     }
   ],
   "sections": {

@@ -1,3 +1,32 @@
+export interface DineInPriceTier {
+  label: string;
+  price: string;
+}
+
+export interface DineInMenuItem {
+  id: string;
+  badge?: string;
+  servingNote: string;
+  name: string;
+  description: string;
+  priceTiers: DineInPriceTier[];
+  imageUrl: string;
+  imagePosition?: string;
+}
+
+export interface ProductOptionChoice {
+  id: string;
+  label: string;
+  price: number;
+}
+
+export interface ProductOptionGroup {
+  id: string;
+  label: string;
+  minOrderNote?: string;
+  choices: ProductOptionChoice[];
+}
+
 export interface ProductItem {
   id: string;
   badge: string;
@@ -9,6 +38,9 @@ export interface ProductItem {
   price: number;
   imageUrl: string;
   inStock: boolean;
+  optionGroups?: ProductOptionGroup[];
+  selectedGroupId?: string;
+  selectedChoiceId?: string;
 }
 
 export interface AboutStat {
@@ -72,6 +104,7 @@ export interface StoreConfig {
       community?: string;
     };
   };
+  dineInMenus?: DineInMenuItem[];
   products: ProductItem[];
   sections: {
     about: {

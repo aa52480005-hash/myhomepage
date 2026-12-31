@@ -90,6 +90,8 @@ export default function CheckoutModal({
   onOrderSuccess,
 }: CheckoutModalProps) {
   const [quantity, setQuantity] = useState(1);
+  const [selectedGroupId, setSelectedGroupId] = useState('');
+  const [selectedChoiceId, setSelectedChoiceId] = useState('');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [shippingAddress, setShippingAddress] = useState('');
@@ -142,6 +144,19 @@ export default function CheckoutModal({
 
   useEffect(() => {
     setQuantity(1);
+    const groups = product?.optionGroups;
+    if (groups && groups.length > 0 && !isCartOrder) {
+      const initialGroup =
+        groups.find((g) => g.id === product.selectedGroupId) || groups[0];
+      const initialChoice =
+        initialGroup.choices.find((c) => c.id === product.selectedChoiceId) ||
+        initialGroup.choices[0];
+      setSelectedGroupId(initialGroup.id);
+      setSelectedChoiceId(initialChoice?.id || '');
+    } else {
+      setSelectedGroupId('');
+      setSelectedChoiceId('');
+    }
     setOrderDone(null);
     setError('');
     setSelectedCouponCode('');
@@ -242,7 +257,32 @@ export default function CheckoutModal({
     return () => clearTimeout(timer);
   }, [customerPhone, product, lookupBenefit]);
 
-  const subtotalAmount = product ? product.price * quantity : 0;
+  const activeOptionGroup = useMemo(() => {
+    if (!product?.optionGroups?.length || isCartOrder) return null;
+    return (
+      product.optionGroups.find((g) => g.id === selectedGroupId) ||
+      product.optionGroups[0]
+    );
+  }, [product, selectedGroupId, isCartOrder]);
+
+  const activeOptionChoice = useMemo(() => {
+    if (!activeOptionGroup) return null;
+    return (
+      activeOptionGroup.choices.find((c) => c.id === selectedChoiceId) ||
+      activeOptionGroup.choices[0] ||
+      null
+    );
+  }, [activeOptionGroup, selectedChoiceId]);
+
+  const effectiveUnitPrice = activeOptionChoice ? activeOptionChoice.price : product ? product.price : 0;
+  const effectiveProductName =
+    product && activeOptionGroup && activeOptionChoice
+      ? product.name.includes(activeOptionGroup.label)
+        ? `${product.name} · ${activeOptionChoice.label}`
+        : `${product.name} (${activeOptionGroup.label} ${activeOptionChoice.label})`
+      : product?.name || '';
+
+  const subtotalAmount = product ? effectiveUnitPrice * quantity : 0;
   const appliedCouponCode = selectedCouponCode.trim().toUpperCase();
 
   const couponDiscount = useMemo(() => {
@@ -361,7 +401,7 @@ export default function CheckoutModal({
           shippingMemo: shippingMemo.trim(),
           marketingConsent,
           productId: product.id,
-          productName: product.name,
+          productName: effectiveProductName,
           quantity,
           amount: totalAmount,
           originalAmount: subtotalAmount,
@@ -436,7 +476,7 @@ export default function CheckoutModal({
           shippingMemo: shippingMemo.trim(),
           marketingConsent,
           productId: product.id,
-          productName: product.name,
+          productName: effectiveProductName,
           quantity,
           amount: totalAmount,
           originalAmount: subtotalAmount,
@@ -453,7 +493,7 @@ export default function CheckoutModal({
           value: totalAmount,
         },
         orderId,
-        orderName: quantity > 1 ? `${product.name} (${quantity}개)` : product.name,
+        orderName: quantity > 1 ? `${effectiveProductName} (${quantity}개)` : effectiveProductName,
         successUrl: `${window.location.origin}/payment/success`,
         failUrl: `${window.location.origin}/payment/fail`,
         customerName: customerName.trim(),
@@ -563,12 +603,12 @@ export default function CheckoutModal({
                 className="h-16 w-16 rounded-xl object-cover"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-slate-900">{product.name}</p>
+                <p className="truncate text-sm font-bold text-slate-900">{effectiveProductName}</p>
                 {product.summary && (
                   <p className="truncate text-[11px] text-slate-500">{product.summary}</p>
                 )}
                 <p className="mt-0.5 text-sm font-extrabold" style={{ color: primaryColor }}>
-                  {product.price.toLocaleString()}원
+                  {effectiveUnitPrice.toLocaleString()}원
                 </p>
               </div>
               {!isCartOrder && (
@@ -591,6 +631,80 @@ export default function CheckoutModal({
                 </div>
               )}
             </div>
+
+            {/* 옵션 선택 (중자 / 소자 등 옵션이 있는 택배 상품) */}
+            {!isCartOrder && product.optionGroups && product.optionGroups.length > 0 && activeOptionGroup && (
+              <div className="mt-3.5 rounded-2xl border border-stone-200 bg-stone-50/90 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-slate-800">사이즈 · 수량 옵션 선택</span>
+                  {activeOptionGroup.minOrderNote && (
+                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                      {activeOptionGroup.label} · {activeOptionGroup.minOrderNote}
+                    </span>
+                  )}
+                </div>
+
+                {/* 중자 / 소자 구분 탭 (2개 이상일 때만 표시) */}
+                {product.optionGroups.length > 1 && (
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                    {product.optionGroups.map((group) => {
+                      const isSelected = group.id === activeOptionGroup.id;
+                      return (
+                        <button
+                          key={group.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedGroupId(group.id);
+                            setSelectedChoiceId(group.choices[0]?.id || '');
+                          }}
+                          className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                            isSelected
+                              ? 'border-transparent text-white shadow-xs'
+                              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                          }`}
+                          style={isSelected ? { backgroundColor: primaryColor } : undefined}
+                        >
+                          {group.label}
+                          {group.minOrderNote && (
+                            <span className={`ml-1 text-[10px] font-medium ${isSelected ? 'text-white/85' : 'text-slate-400'}`}>
+                              ({group.minOrderNote.replace(' 주문 가능', '')})
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* 마릿수 · 가격 선택 */}
+                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {activeOptionGroup.choices.map((choice) => {
+                    const isChosen = activeOptionChoice?.id === choice.id;
+                    return (
+                      <button
+                        key={choice.id}
+                        type="button"
+                        onClick={() => setSelectedChoiceId(choice.id)}
+                        className={`flex flex-col items-center justify-center rounded-xl border px-2.5 py-2 text-center transition ${
+                          isChosen
+                            ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
+                            : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
+                        }`}
+                      >
+                        <span className="text-xs font-extrabold">{choice.label}</span>
+                        <span
+                          className={`mt-0.5 text-[11px] font-semibold ${
+                            isChosen ? 'text-amber-300' : 'text-slate-500'
+                          }`}
+                        >
+                          {choice.price.toLocaleString()}원
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {error && (
               <div className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-xs font-medium text-red-600">

@@ -1,8 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Sparkles, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { PopupItem, PopupTheme } from '@/types/store';
+
+function isVideoMedia(url?: string): boolean {
+  if (!url) return false;
+  return /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(url.trim());
+}
 
 interface StorePopupModalProps {
   primaryColor: string;
@@ -42,6 +47,7 @@ export default function StorePopupModal({ primaryColor }: StorePopupModalProps) 
   const [popups, setPopups] = useState<PopupItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visible, setVisible] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -89,26 +95,48 @@ export default function StorePopupModal({ primaryColor }: StorePopupModalProps) 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]">
       <div
-        className={`relative w-full max-w-md overflow-hidden rounded-3xl shadow-2xl transition-all ${themeStyle.card}`}
+        className={`relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl shadow-2xl transition-all ${themeStyle.card}`}
       >
         <button
           type="button"
           onClick={() => setVisible(false)}
-          className="absolute right-3.5 top-3.5 z-10 rounded-full bg-black/20 p-2 text-white backdrop-blur-sm hover:bg-black/40"
+          className="absolute right-3.5 top-3.5 z-20 rounded-full bg-black/45 p-2 text-white backdrop-blur-sm hover:bg-black/65"
           aria-label="팝업 닫기"
         >
           <X className="h-4 w-4" />
         </button>
 
-        {current.image_url && (
-          <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
-            <img
-              src={current.image_url}
-              alt={current.title}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        )}
+        {current.image_url &&
+          (isVideoMedia(current.image_url) ? (
+            <div className="relative h-[320px] w-full overflow-hidden bg-stone-950 sm:h-[360px]">
+              <video
+                key={current.image_url}
+                src={current.image_url}
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                className="h-full w-full object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => setIsMuted((prev) => !prev)}
+                className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-sm transition hover:bg-black/75"
+                aria-label={isMuted ? '소리 켜기' : '음소거'}
+              >
+                {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                <span>{isMuted ? '소리 켜기' : '음소거'}</span>
+              </button>
+            </div>
+          ) : (
+            <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
+              <img
+                src={current.image_url}
+                alt={current.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          ))}
 
         <div className="p-6 sm:p-7">
           <div className="flex items-center justify-between">

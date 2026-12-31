@@ -176,11 +176,23 @@ export default function AdminPopupsPage() {
               }`}
             >
               <div>
-                {p.image_url && (
-                  <div className="aspect-[16/7] overflow-hidden bg-slate-100">
-                    <img src={p.image_url} alt={p.title} className="h-full w-full object-cover" />
-                  </div>
-                )}
+                {p.image_url &&
+                  (/\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(p.image_url.trim()) ? (
+                    <div className="aspect-[16/7] overflow-hidden bg-stone-950">
+                      <video
+                        src={p.image_url}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div className="aspect-[16/7] overflow-hidden bg-slate-100">
+                      <img src={p.image_url} alt={p.title} className="h-full w-full object-cover" />
+                    </div>
+                  ))}
 
                 <div className="p-6">
                   <div className="flex items-center justify-between gap-2">
