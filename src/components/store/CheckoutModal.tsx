@@ -16,6 +16,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { ProductItem } from '@/types/store';
+import { StoreLocale, UI_COPY } from '@/lib/i18n';
 
 interface CouponOption {
   code: string;
@@ -36,6 +37,7 @@ interface CustomerBenefitLookup {
 
 interface CheckoutModalProps {
   product: ProductItem | null;
+  locale?: StoreLocale;
   onClose: () => void;
   brandName: string;
   primaryColor: string;
@@ -63,13 +65,6 @@ const COUPON_DISCOUNT_MAP: Record<string, { label: string; discount: number }> =
   WEEKEND15: { label: '금요·주말 타임특가 3,000원 할인', discount: 3000 },
 };
 
-const QUICK_SHIPPING_MEMOS = [
-  '문 앞에 놓아주세요',
-  '배송 전 연락 바랍니다',
-  '부재 시 경비실에 맡겨주세요',
-  '택배함에 넣어주세요',
-];
-
 const CHECKOUT_STORAGE_KEY = 'gadoory_checkout_customer_v1';
 
 function formatKoreanPhone(raw: string): string {
@@ -82,6 +77,7 @@ function formatKoreanPhone(raw: string): string {
 
 export default function CheckoutModal({
   product,
+  locale = 'ko',
   onClose,
   brandName,
   primaryColor,
@@ -89,6 +85,9 @@ export default function CheckoutModal({
   isCartOrder = false,
   onOrderSuccess,
 }: CheckoutModalProps) {
+  const t = UI_COPY[locale];
+  const formatPrice = (val: number) =>
+    locale === 'en' ? `₩${val.toLocaleString()}` : `${val.toLocaleString()}${t.currencySuffix}`;
   const [quantity, setQuantity] = useState(1);
   const [selectedGroupId, setSelectedGroupId] = useState('');
   const [selectedChoiceId, setSelectedChoiceId] = useState('');
@@ -590,9 +589,11 @@ export default function CheckoutModal({
           </div>
         ) : (
           <form onSubmit={handleDirectOrder} className="p-6 sm:p-7">
-            <div className="text-xs font-bold text-slate-400">{brandName} 안전결제</div>
+            <div className="text-xs font-bold text-slate-400">
+              {brandName} {t.checkoutBrandSub}
+            </div>
             <h3 className="mt-0.5 text-xl font-extrabold text-slate-900">
-              {isCartOrder ? '장바구니 통합 주문 / 결제' : '주문 / 결제하기'}
+              {isCartOrder ? t.checkoutCartTitle : t.checkoutTitle}
             </h3>
 
             {/* 선택한 상품 요약 */}
@@ -608,7 +609,7 @@ export default function CheckoutModal({
                   <p className="truncate text-[11px] text-slate-500">{product.summary}</p>
                 )}
                 <p className="mt-0.5 text-sm font-extrabold" style={{ color: primaryColor }}>
-                  {effectiveUnitPrice.toLocaleString()}원
+                  {formatPrice(effectiveUnitPrice)}
                 </p>
               </div>
               {!isCartOrder && (
@@ -636,7 +637,7 @@ export default function CheckoutModal({
             {!isCartOrder && product.optionGroups && product.optionGroups.length > 0 && activeOptionGroup && (
               <div className="mt-3.5 rounded-2xl border border-stone-200 bg-stone-50/90 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-slate-800">사이즈 · 수량 옵션 선택</span>
+                  <span className="text-xs font-extrabold text-slate-800">{t.checkoutOptionHeading}</span>
                   {activeOptionGroup.minOrderNote && (
                     <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                       {activeOptionGroup.label} · {activeOptionGroup.minOrderNote}
@@ -697,7 +698,7 @@ export default function CheckoutModal({
                             isChosen ? 'text-amber-300' : 'text-slate-500'
                           }`}
                         >
-                          {choice.price.toLocaleString()}원
+                          {formatPrice(choice.price)}
                         </span>
                       </button>
                     );
@@ -715,18 +716,18 @@ export default function CheckoutModal({
             <div className="mt-5 space-y-3.5">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-700">주문자 성함 *</label>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">{t.checkoutNameLabel}</label>
                   <input
                     type="text"
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="홍길동"
+                    placeholder={t.checkoutNamePlaceholder}
                     className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-700">휴대폰 번호 *</label>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">{t.checkoutPhoneLabel}</label>
                   <div className="flex gap-1.5">
                     <input
                       type="tel"
@@ -740,10 +741,10 @@ export default function CheckoutModal({
                       type="button"
                       onClick={() => lookupBenefit(customerPhone, true)}
                       disabled={lookupLoading}
-                      title="번호로 보유 포인트·쿠폰 조회"
+                      title={t.checkoutLookupBtn}
                       className="shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
                     >
-                      {lookupLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : '혜택조회'}
+                      {lookupLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : t.checkoutLookupBtn}
                     </button>
                   </div>
                 </div>
@@ -897,27 +898,27 @@ export default function CheckoutModal({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">배송지 주소</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">{t.checkoutAddressLabel}</label>
                 <input
                   type="text"
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  placeholder="예: 서울시 성동구 연무장길 42 (매장 픽업 시 비워두세요)"
+                  placeholder={t.checkoutAddressPlaceholder}
                   className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">배송 · 매장 요청사항</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">{t.checkoutMemoLabel}</label>
                 <input
                   type="text"
                   value={shippingMemo}
                   onChange={(e) => setShippingMemo(e.target.value)}
-                  placeholder="요청사항을 선택하거나 직접 입력하세요"
+                  placeholder={t.checkoutMemoPlaceholder}
                   className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs focus:border-slate-900 focus:outline-none"
                 />
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {QUICK_SHIPPING_MEMOS.map((preset) => (
+                  {t.checkoutQuickMemos.map((preset) => (
                     <button
                       key={preset}
                       type="button"
@@ -942,7 +943,7 @@ export default function CheckoutModal({
                   className="h-4 w-4 rounded accent-slate-900"
                 />
                 <span className="text-xs font-medium text-slate-700">
-                  단골 재구매 할인쿠폰 및 주문 알림 문자 받기 (권장)
+                  {t.checkoutMarketingConsent}
                 </span>
               </label>
             </div>
@@ -950,13 +951,13 @@ export default function CheckoutModal({
             {/* 투명한 결제 내역 + 적립 예정 배지 */}
             <div className="mt-5 space-y-1.5 border-t border-slate-100 pt-4 text-xs">
               <div className="flex items-center justify-between text-slate-500">
-                <span>상품 금액</span>
-                <span>{subtotalAmount.toLocaleString()}원</span>
+                <span>{t.checkoutSubtotalLabel}</span>
+                <span>{formatPrice(subtotalAmount)}</span>
               </div>
               {couponDiscount > 0 && (
                 <div className="flex items-center justify-between font-medium text-rose-600">
                   <span>쿠폰 할인 ({appliedCouponCode})</span>
-                  <span>-{couponDiscount.toLocaleString()}원</span>
+                  <span>-{formatPrice(couponDiscount)}</span>
                 </div>
               )}
               {effectiveUsedPoints > 0 && (
@@ -967,13 +968,13 @@ export default function CheckoutModal({
               )}
               <div className="flex items-center justify-between pt-1.5">
                 <div>
-                  <span className="text-sm font-bold text-slate-700">최종 결제 금액</span>
+                  <span className="text-sm font-bold text-slate-700">{t.checkoutFinalLabel}</span>
                   <p className="text-[11px] font-semibold text-emerald-600">
-                    🎁 구매 확정 시 스탬프 +1개 & +{expectedEarnPoints.toLocaleString()}P 적립 예정
+                    🎁 Stamp +1 & +{expectedEarnPoints.toLocaleString()}P
                   </p>
                 </div>
                 <span className="text-2xl font-extrabold text-slate-900">
-                  {totalAmount.toLocaleString()}원
+                  {formatPrice(totalAmount)}
                 </span>
               </div>
             </div>
@@ -989,7 +990,7 @@ export default function CheckoutModal({
                     style={{ backgroundColor: primaryColor }}
                   >
                     <CreditCard className="h-4 w-4" />
-                    토스페이먼츠 카드/간편결제 ({totalAmount.toLocaleString()}원)
+                    {t.checkoutSubmitPay(totalAmount.toLocaleString())}
                   </button>
                   {isStudioMode && (
                     <button
@@ -1010,8 +1011,8 @@ export default function CheckoutModal({
                 >
                   <Sparkles className="h-4 w-4" />
                   {loading
-                    ? '주문 처리 중...'
-                    : `${totalAmount.toLocaleString()}원 주문하기 (체험 결제 모드)`}
+                    ? '...'
+                    : t.checkoutSubmitTest(totalAmount.toLocaleString())}
                 </button>
               )}
             </div>

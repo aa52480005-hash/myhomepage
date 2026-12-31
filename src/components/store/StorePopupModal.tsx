@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, ChevronLeft, ChevronRight, Sparkles, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { PopupItem, PopupTheme } from '@/types/store';
+import { StoreLocale, UI_COPY, localizePopupItem } from '@/lib/i18n';
 
 function isVideoMedia(url?: string): boolean {
   if (!url) return false;
@@ -11,6 +12,7 @@ function isVideoMedia(url?: string): boolean {
 
 interface StorePopupModalProps {
   primaryColor: string;
+  locale?: StoreLocale;
 }
 
 const THEME_CLASSES: Record<
@@ -43,7 +45,11 @@ const THEME_CLASSES: Record<
   },
 };
 
-export default function StorePopupModal({ primaryColor }: StorePopupModalProps) {
+export default function StorePopupModal({
+  primaryColor,
+  locale = 'ko',
+}: StorePopupModalProps) {
+  const t = UI_COPY[locale];
   const [popups, setPopups] = useState<PopupItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -77,7 +83,8 @@ export default function StorePopupModal({ primaryColor }: StorePopupModalProps) 
 
   if (!visible || popups.length === 0) return null;
 
-  const current = popups[currentIndex] || popups[0];
+  const rawCurrent = popups[currentIndex] || popups[0];
+  const current = localizePopupItem(rawCurrent, locale);
   const themeStyle = THEME_CLASSES[current.theme || 'light'] || THEME_CLASSES.light;
 
   const handleHideToday = () => {
@@ -122,10 +129,10 @@ export default function StorePopupModal({ primaryColor }: StorePopupModalProps) 
                 type="button"
                 onClick={() => setIsMuted((prev) => !prev)}
                 className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-sm transition hover:bg-black/75"
-                aria-label={isMuted ? '소리 켜기' : '음소거'}
+                aria-label={isMuted ? t.popupSoundOn : t.popupSoundOff}
               >
                 {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                <span>{isMuted ? '소리 켜기' : '음소거'}</span>
+                <span>{isMuted ? t.popupSoundOn : t.popupSoundOff}</span>
               </button>
             </div>
           ) : (
@@ -197,14 +204,14 @@ export default function StorePopupModal({ primaryColor }: StorePopupModalProps) 
 
         <div className={`flex items-center justify-between px-6 py-3.5 text-xs font-semibold ${themeStyle.footer}`}>
           <button type="button" onClick={handleHideToday} className="hover:underline">
-            오늘 하루 보지 않기
+            {t.popupHideToday}
           </button>
           <button
             type="button"
             onClick={() => setVisible(false)}
             className="font-extrabold hover:underline"
           >
-            닫기
+            {t.popupClose}
           </button>
         </div>
       </div>
