@@ -210,13 +210,13 @@ export default function MemberRegisterModal({
         ) : (
           <div className="p-7 sm:p-9">
             <div className="flex flex-col items-center">
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-2xl text-lg font-extrabold text-white shadow-md"
-                style={{ backgroundColor: primaryColor }}
-              >
-                {brandName.slice(0, 1)}
-              </div>
-              <h3 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-gray-900">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/nakwon/logo-nakwon-header.png"
+                alt={`${brandName} 로고`}
+                className="h-16 w-auto object-contain"
+              />
+              <h3 className="mt-3 text-center text-2xl sm:text-3xl font-extrabold text-gray-900">
                 회원가입
               </h3>
               <p className="mt-1.5 text-center text-sm text-gray-600">
