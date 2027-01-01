@@ -65,6 +65,11 @@ export interface StoreUiCopy {
   checkoutFinalLabel: string;
   checkoutSubmitTest: (amount: string) => string;
   checkoutSubmitPay: (amount: string) => string;
+  blueRibbonEyebrow: string;
+  blueRibbonTitle: string;
+  blueRibbonDesc: string;
+  blueRibbonYears: { year: string; caption: string }[];
+  blueRibbonNote: string;
 }
 
 export const UI_COPY: Record<StoreLocale, StoreUiCopy> = {
@@ -124,6 +129,16 @@ export const UI_COPY: Record<StoreLocale, StoreUiCopy> = {
     checkoutFinalLabel: '최종 결제 금액',
     checkoutSubmitTest: (amount) => `${amount}원 주문하기 (체험 결제 모드)`,
     checkoutSubmitPay: (amount) => `${amount}원 결제하기`,
+    blueRibbonEyebrow: 'BLUE RIBBON SURVEY · 3년 연속 수록',
+    blueRibbonTitle: '블루리본 서베이 3년 연속 선정,\n정직한 손맛이 빚어낸 안성 낙원게장의 기준',
+    blueRibbonDesc:
+      '대한민국 최초의 레스토랑 평가서 「블루리본 서베이」에 2024년, 2025년에 이어 2026년까지 3년 연속 선정되었습니다. 요란한 유행보다 우리 땅의 재료, 갓 도정한 안성쌀, 하루 두 번 짓는 밑반찬의 본질을 지켜온 시간이 만든 값진 기록입니다.',
+    blueRibbonYears: [
+      { year: '2024', caption: '블루리본 서베이 선정' },
+      { year: '2025', caption: '블루리본 서베이 수록' },
+      { year: '2026', caption: '3년 연속 선정' },
+    ],
+    blueRibbonNote: '전국 미식가와 독자 평가로 선정되는 대한민국 대표 맛집 가이드',
   },
   en: {
     login: 'Log in',
@@ -181,6 +196,16 @@ export const UI_COPY: Record<StoreLocale, StoreUiCopy> = {
     checkoutFinalLabel: 'Total Payment',
     checkoutSubmitTest: (amount) => `Place Order · ₩${amount} (Test Mode)`,
     checkoutSubmitPay: (amount) => `Pay ₩${amount}`,
+    blueRibbonEyebrow: 'BLUE RIBBON SURVEY · 3 CONSECUTIVE YEARS',
+    blueRibbonTitle: 'Selected by Blue Ribbon Survey for 3 Straight Years,\nAnseong Nakwon Gejang’s Standard of Honesty',
+    blueRibbonDesc:
+      'Honored in Korea’s first and most prestigious dining guide, the Blue Ribbon Survey, for three consecutive years—2024, 2025, and 2026. This recognition celebrates our quiet dedication to local Korean ingredients, freshly milled Anseong rice, and seasonal banchan made twice daily.',
+    blueRibbonYears: [
+      { year: '2024', caption: 'Selected' },
+      { year: '2025', caption: 'Listed' },
+      { year: '2026', caption: '3rd Straight Year' },
+    ],
+    blueRibbonNote: 'Korea’s premier dining guide selected by gourmets & readers nationwide',
   },
   ja: {
     login: 'ログイン',
@@ -238,6 +263,16 @@ export const UI_COPY: Record<StoreLocale, StoreUiCopy> = {
     checkoutFinalLabel: '最終お支払い金額',
     checkoutSubmitTest: (amount) => `${amount}ウォン 注文する（テスト決済）`,
     checkoutSubmitPay: (amount) => `${amount}ウォン 決済する`,
+    blueRibbonEyebrow: 'BLUE RIBBON SURVEY · 3年連続収録',
+    blueRibbonTitle: 'ブルーリボンサーベイ3年連続選定、\n誠実な手味が築いた安城・楽園ケジャンの基準',
+    blueRibbonDesc:
+      '韓国初のレストランガイド「ブルーリボンサーベイ」に2024年・2025年に続き2026年まで3年連続で選出されました。流行を追うのではなく、国産食材・精米したての安城米・1日2回仕立てるおかずの本質を守り続けた歳月の証です。',
+    blueRibbonYears: [
+      { year: '2024', caption: 'ブルーリボン選定' },
+      { year: '2025', caption: 'ブルーリボン収録' },
+      { year: '2026', caption: '3年連続選定' },
+    ],
+    blueRibbonNote: '全国の美食家と読者の評価で選ばれる韓国を代表するグルメガイド',
   },
   zh: {
     login: '登录',
@@ -295,6 +330,16 @@ export const UI_COPY: Record<StoreLocale, StoreUiCopy> = {
     checkoutFinalLabel: '最终支付金额',
     checkoutSubmitTest: (amount) => `提交订单 · ${amount}韩元（体验模式）`,
     checkoutSubmitPay: (amount) => `立即支付 ${amount}韩元`,
+    blueRibbonEyebrow: 'BLUE RIBBON SURVEY · 连续3年入选',
+    blueRibbonTitle: '连续3年入选韩国蓝丝带美食指南，\n安城乐园酱蟹始终如一的匠心标准',
+    blueRibbonDesc:
+      '继2024年、2025年之后，2026年再次荣登韩国权威美食指南《蓝丝带美食指南（Blue Ribbon Survey）》，实现连续三年入选。不追逐浮华潮流，坚守本土好食材、现碾安城米与每日两次现做小菜的时光，成就了这份珍贵认可。',
+    blueRibbonYears: [
+      { year: '2024', caption: '蓝丝带入选' },
+      { year: '2025', caption: '蓝丝带收录' },
+      { year: '2026', caption: '连续3年入选' },
+    ],
+    blueRibbonNote: '由韩国全境美食家与读者共同评选的权威餐厅指南',
   },
 };
 

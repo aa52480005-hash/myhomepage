@@ -2763,6 +2763,108 @@ export default function StorefrontStudio({
                 </div>
               </div>
             </div>
+
+            {isNakwonBrand && (
+              <div className="mx-auto mt-12 max-w-6xl px-4 sm:mt-16 sm:px-6">
+                <div className="relative overflow-hidden rounded-3xl border border-stone-300/90 bg-[#FAF8F4] p-6 shadow-xs sm:p-8 lg:p-10">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-700/[0.045] blur-3xl"
+                  />
+                  <div className="relative grid items-center gap-8 md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr] lg:gap-12">
+                    {/* 블루리본 서베이 인증 사진 */}
+                    <div className="mx-auto w-full max-w-[260px] md:max-w-none">
+                      <div className="group relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-2 shadow-md">
+                        <div className="aspect-square overflow-hidden rounded-xl bg-stone-100">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="/images/nakwon/blue-ribbon-survey.jpg"
+                            alt="블루리본 서베이 2024·2025·2026 연속 선정"
+                            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="mt-2 flex items-center justify-between px-1.5 pb-0.5">
+                          <span className="text-[10px] font-bold tracking-[0.18em] text-[#1E40AF]">
+                            BLUE RIBBON SURVEY
+                          </span>
+                          <span className="text-[10px] font-semibold text-stone-400">
+                            2024 · 2025 · 2026
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 블루리본 3년 연속 선정 스토리 & 연도 배지 */}
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/90 bg-blue-50/90 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-[#1E3A8A]">
+                        <Award className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                        <span>{t.blueRibbonEyebrow}</span>
+                      </div>
+
+                      <h3 className="font-serif-kr mt-4 whitespace-pre-line text-xl font-bold leading-snug text-stone-900 sm:text-2xl">
+                        {t.blueRibbonTitle}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                        {t.blueRibbonDesc}
+                      </p>
+
+                      {/* 2024 · 2025 · 2026 3년 연속 타임라인 배지 */}
+                      <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                        {t.blueRibbonYears.map((item, idx) => {
+                          const isLatest = idx === t.blueRibbonYears.length - 1;
+                          return (
+                            <div
+                              key={item.year}
+                              className={`flex flex-col items-center justify-center rounded-2xl border px-3 py-3.5 text-center transition ${
+                                isLatest
+                                  ? 'border-blue-300/90 bg-gradient-to-b from-blue-50/95 to-white shadow-xs'
+                                  : 'border-stone-200/90 bg-white/85'
+                              }`}
+                            >
+                              <svg
+                                viewBox="0 0 36 22"
+                                className="h-4 w-7 text-[#1D4ED8]"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <path
+                                  d="M18 11C13.5 5.5 6.5 3.5 3 7.5C0.5 10.5 3.5 16 9.5 14.5C13 13.6 15.8 12.2 18 11ZM18 11C22.5 5.5 29.5 3.5 33 7.5C35.5 10.5 32.5 16 26.5 14.5C23 13.6 20.2 12.2 18 11Z"
+                                  fill="currentColor"
+                                  fillOpacity="0.9"
+                                />
+                                <path
+                                  d="M16.5 12L11.5 20.5M19.5 12L24.5 20.5"
+                                  stroke="currentColor"
+                                  strokeWidth="2.4"
+                                  strokeLinecap="round"
+                                />
+                                <circle cx="18" cy="11" r="2.6" fill="#1E3A8A" />
+                              </svg>
+                              <span className="font-serif-kr mt-1.5 text-lg font-bold tracking-tight text-stone-900 sm:text-xl">
+                                {item.year}
+                              </span>
+                              <span
+                                className={`mt-0.5 text-[10px] font-semibold sm:text-[11px] ${
+                                  isLatest ? 'text-[#1D4ED8]' : 'text-stone-500'
+                                }`}
+                              >
+                                {item.caption}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <p className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-stone-400">
+                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
+                        <span>{t.blueRibbonNote}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </section>
         )}
 
